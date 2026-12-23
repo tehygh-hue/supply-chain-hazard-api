@@ -1,0 +1,1 @@
+{"status":"ok","service":"supply-chain-hazard-radar","version":"1.0.0","sources":["api.weather.gov/alerts/active","earthquake.usgs.gov/fdsnws/event/1/query"]}

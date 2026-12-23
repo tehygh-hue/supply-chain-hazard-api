@@ -11,7 +11,7 @@ Copy-paste copy for the RapidAPI Hub listing form. Everything below is English (
 | **One-line summary** | Live NWS alerts + USGS quakes → one 0–100 disruption risk score and HALT/REROUTE/MONITOR/NORMAL action |
 | **Category** | Logistics & Supply Chain (secondary: Weather, Risk, Geospatial) |
 | **Tags / keywords** | supply chain, logistics, risk score, weather alerts, nws, noaa, usgs, earthquake, hurricane, flood, tornado, winter storm, wildfire, warehouse, data center, factory, disruption, operational risk, mcp, n8n |
-| **Base URL** | `https://supply-chain-hazard-api.onrender.com` (replace with your Render URL) |
+| **Base URL** | `https://supply-chain-hazard-api.onrender.com` |
 | **OpenAPI import** | Upload `docs/openapi.json` (RapidAPI → Add API → Import OpenAPI) |
 | **Auth** | API Key (RapidAPI managed: `X-RapidAPI-Key` + `X-RapidAPI-Host`) |
 | **Proxy secret** | Optional `X-RapidAPI-Proxy-Secret` (set `RAPIDAPI_PROXY_SECRET` on the server and the same value in RapidAPI's Secret Headers) |

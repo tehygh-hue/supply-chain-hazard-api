@@ -11,7 +11,7 @@ English listing copy for API.market (20% fee, same-day payout, auto-generated MC
 | **Category** | Logistics & Supply Chain (secondary: Weather, Risk, Geospatial, Data) |
 | **Tags** | supply chain, logistics, risk score, weather alerts, nws, noaa, usgs, earthquake, hurricane, flood, tornado, winter storm, wildfire, warehouse, data center, factory, disruption, operational risk, mcp, ai-agent, n8n |
 | **OpenAPI spec** | `docs/openapi.json` (OpenAPI 3.1, stable operationIds) |
-| **Base URL for listing** | `https://supply-chain-hazard-api.onrender.com` (replace with your Render URL) |
+| **Base URL for listing** | `https://supply-chain-hazard-api.onrender.com` |
 | **Health check** | `GET /health` |
 | **Auth** | API.market managed key (the header API.market shows in your dashboard, e.g. `Authorization: Bearer $API_MARKET_KEY`) |
 
