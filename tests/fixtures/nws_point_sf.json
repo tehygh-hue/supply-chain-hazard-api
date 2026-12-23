@@ -1,0 +1,273 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.1",
+    "areaDesc": "San Francisco",
+    "geocode": {
+     "SAME": [
+      "006075"
+     ],
+     "UGC": [
+      "CAZ006"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ006"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.3",
+      "identifier": "urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.3",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-21T20:54:00-08:00"
+     }
+    ],
+    "sent": "2026-12-22T04:35:00-08:00",
+    "effective": "2026-12-22T04:35:00-08:00",
+    "onset": "2026-12-23T12:00:00-08:00",
+    "expires": "2026-12-22T21:00:00-08:00",
+    "ends": "2026-12-26T15:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Severe",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Coastal Flood Warning",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS San Francisco CA",
+    "headline": "Coastal Flood Warning issued December 22 at 4:35AM PST until December 26 at 3:00PM PST by NWS San Francisco CA",
+    "description": "* WHAT...For the Coastal Flood Advisory, Up to 2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Beach Hazards\nStatement, An increased risk for sneaker waves and strong rip\ncurrents with breaking waves of 13 to 18 ft expected. For the\nCoastal Flood Warning, Significant coastal flooding with up to\n2.5 feet of inundation above ground level is possible in low-\nlying areas near shorelines and tidal waterways.\n\n* WHERE...San Francisco County.\n\n* WHEN...For the Coastal Flood Advisory, until noon PST Wednesday.\nFor the Beach Hazards Statement, through early Thursday morning.\nFor the Coastal Flood Warning, from noon Wednesday to 3 PM PST\nSaturday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, numerous road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high\ntide is expected to be 1.8 ft above normal (7.6 ft MLLW) at\n8:56 AM Tuesday, 1.9 ft above normal (7.7 ft MLLW) at 9:46 AM\nWednesday, 2.4 ft above normal (8.2 ft MLLW) at 10:37 AM\nThursday, 2.4 ft above normal (8.2 ft MLLW) at 11:30 AM\nFriday, 2.5 ft above normal (8.3 ft MLLW) at 12:24 PM\nSaturday, 1.3 ft above normal (7.1 ft MLLW) at 1:20 pm Sunday,\nand 1.2 ft above normal (7.0 ft MLLW) at 2:20 pm Monday. These\npredictions include between 1 and 1.5 ft of surge that will\nenhance the astronomical tide and flooding threat. High tide\nvaries up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively. This is\nstill a long range forecast and it will change as we get\ncloser to the event due to pressure, storm track, wind, etc.",
+    "instruction": "Take the necessary actions to protect flood-prone property. If\ntravel is required, do not drive around barricades or through\nwater of unknown depth.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+    "response": "Avoid",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "CFWMTR"
+     ],
+     "WMOidentifier": [
+      "WHUS46 KMTR 221235"
+     ],
+     "NWSheadline": [
+      "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL NOON PST WEDNESDAY... ...BEACH HAZARDS STATEMENT REMAINS IN EFFECT THROUGH EARLY THURSDAY MORNING... ...COASTAL FLOOD WARNING REMAINS IN EFFECT FROM NOON WEDNESDAY TO 3 PM PST SATURDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.CON.KMTR.CF.W.0003.261223T2000Z-261226T2300Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-26T15:00:00-08:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.094fc7bc9d49e30b8b2461282d7cb6257e454f48.001.1,2026-12-21T15:04:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d274d3accc5045000521b0bc7c6071da75846786.001.2,2026-12-21T11:02:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "CFW"
+     ],
+     "NationalWeatherService": [
+      "CFW"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.3",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.3",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.3",
+    "areaDesc": "San Francisco",
+    "geocode": {
+     "SAME": [
+      "006075"
+     ],
+     "UGC": [
+      "CAZ006"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ006"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.2",
+      "identifier": "urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.2",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-21T20:54:00-08:00"
+     }
+    ],
+    "sent": "2026-12-22T04:35:00-08:00",
+    "effective": "2026-12-22T04:35:00-08:00",
+    "onset": "2026-12-22T04:35:00-08:00",
+    "expires": "2026-12-22T21:00:00-08:00",
+    "ends": "2026-12-24T03:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Moderate",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Beach Hazards Statement",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS San Francisco CA",
+    "headline": "Beach Hazards Statement issued December 22 at 4:35AM PST until December 24 at 3:00AM PST by NWS San Francisco CA",
+    "description": "* WHAT...For the Coastal Flood Advisory, Up to 2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Beach Hazards\nStatement, An increased risk for sneaker waves and strong rip\ncurrents with breaking waves of 13 to 18 ft expected. For the\nCoastal Flood Warning, Significant coastal flooding with up to\n2.5 feet of inundation above ground level is possible in low-\nlying areas near shorelines and tidal waterways.\n\n* WHERE...San Francisco County.\n\n* WHEN...For the Coastal Flood Advisory, until noon PST Wednesday.\nFor the Beach Hazards Statement, through early Thursday morning.\nFor the Coastal Flood Warning, from noon Wednesday to 3 PM PST\nSaturday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, numerous road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high\ntide is expected to be 1.8 ft above normal (7.6 ft MLLW) at\n8:56 AM Tuesday, 1.9 ft above normal (7.7 ft MLLW) at 9:46 AM\nWednesday, 2.4 ft above normal (8.2 ft MLLW) at 10:37 AM\nThursday, 2.4 ft above normal (8.2 ft MLLW) at 11:30 AM\nFriday, 2.5 ft above normal (8.3 ft MLLW) at 12:24 PM\nSaturday, 1.3 ft above normal (7.1 ft MLLW) at 1:20 pm Sunday,\nand 1.2 ft above normal (7.0 ft MLLW) at 2:20 pm Monday. These\npredictions include between 1 and 1.5 ft of surge that will\nenhance the astronomical tide and flooding threat. High tide\nvaries up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively. This is\nstill a long range forecast and it will change as we get\ncloser to the event due to pressure, storm track, wind, etc.",
+    "instruction": "Take the necessary actions to protect flood-prone property. If\ntravel is required, do not drive around barricades or through\nwater of unknown depth.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+    "response": "Avoid",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "CFWMTR"
+     ],
+     "WMOidentifier": [
+      "WHUS46 KMTR 221235"
+     ],
+     "NWSheadline": [
+      "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL NOON PST WEDNESDAY... ...BEACH HAZARDS STATEMENT REMAINS IN EFFECT THROUGH EARLY THURSDAY MORNING... ...COASTAL FLOOD WARNING REMAINS IN EFFECT FROM NOON WEDNESDAY TO 3 PM PST SATURDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.KMTR.BH.S.0032.000000T0000Z-261224T1100Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-24T03:00:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "BHS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.2",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.2",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.436a493cf539c04f328c1eab03562aaa2c012980.001.2",
+    "areaDesc": "San Francisco",
+    "geocode": {
+     "SAME": [
+      "006075"
+     ],
+     "UGC": [
+      "CAZ006"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/forecast/CAZ006"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.4",
+      "identifier": "urn:oid:2.49.0.1.840.0.71a10afa3875a5a3b654e681fe343c6170575d78.001.4",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-21T20:54:00-08:00"
+     }
+    ],
+    "sent": "2026-12-22T04:35:00-08:00",
+    "effective": "2026-12-22T04:35:00-08:00",
+    "onset": "2026-12-22T04:35:00-08:00",
+    "expires": "2026-12-22T21:00:00-08:00",
+    "ends": "2026-12-23T12:00:00-08:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Minor",
+    "certainty": "Likely",
+    "urgency": "Expected",
+    "event": "Coastal Flood Advisory",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS San Francisco CA",
+    "headline": "Coastal Flood Advisory issued December 22 at 4:35AM PST until December 23 at 12:00PM PST by NWS San Francisco CA",
+    "description": "* WHAT...For the Coastal Flood Advisory, Up to 2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Beach Hazards\nStatement, An increased risk for sneaker waves and strong rip\ncurrents with breaking waves of 13 to 18 ft expected. For the\nCoastal Flood Warning, Significant coastal flooding with up to\n2.5 feet of inundation above ground level is possible in low-\nlying areas near shorelines and tidal waterways.\n\n* WHERE...San Francisco County.\n\n* WHEN...For the Coastal Flood Advisory, until noon PST Wednesday.\nFor the Beach Hazards Statement, through early Thursday morning.\nFor the Coastal Flood Warning, from noon Wednesday to 3 PM PST\nSaturday.\n\n* IMPACTS...High tides will result in flooding of low-lying\ninfrastructure, numerous road closures, and coastal erosion.\nRising tides will bring water and waves farther up the beach\nthan normal, restricting escape from beaches and coastal\nareas. Waves can sweep across the shoreline without warning,\npulling people into the sea from beaches, jetties, and rocks.\n\n* ADDITIONAL DETAILS...At the San Francisco tidal gauge, high\ntide is expected to be 1.8 ft above normal (7.6 ft MLLW) at\n8:56 AM Tuesday, 1.9 ft above normal (7.7 ft MLLW) at 9:46 AM\nWednesday, 2.4 ft above normal (8.2 ft MLLW) at 10:37 AM\nThursday, 2.4 ft above normal (8.2 ft MLLW) at 11:30 AM\nFriday, 2.5 ft above normal (8.3 ft MLLW) at 12:24 PM\nSaturday, 1.3 ft above normal (7.1 ft MLLW) at 1:20 pm Sunday,\nand 1.2 ft above normal (7.0 ft MLLW) at 2:20 pm Monday. These\npredictions include between 1 and 1.5 ft of surge that will\nenhance the astronomical tide and flooding threat. High tide\nvaries up to 90 minutes earlier or later along the Pacific\nCoast and through the San Francisco Bay, respectively. This is\nstill a long range forecast and it will change as we get\ncloser to the event due to pressure, storm track, wind, etc.",
+    "instruction": "Take the necessary actions to protect flood-prone property. If\ntravel is required, do not drive around barricades or through\nwater of unknown depth.\n\nStay off of jetties, piers, rocks, and other waterside\ninfrastructure. Remain out of the water to avoid hazardous surf\nand NEVER turn your back on the ocean. Monitor local weather,\nsurf and tide forecasts at www.weather.gov/mtr.",
+    "response": "Monitor",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "CFWMTR"
+     ],
+     "WMOidentifier": [
+      "WHUS46 KMTR 221235"
+     ],
+     "NWSheadline": [
+      "COASTAL FLOOD ADVISORY REMAINS IN EFFECT UNTIL NOON PST WEDNESDAY... ...BEACH HAZARDS STATEMENT REMAINS IN EFFECT THROUGH EARLY THURSDAY MORNING... ...COASTAL FLOOD WARNING REMAINS IN EFFECT FROM NOON WEDNESDAY TO 3 PM PST SATURDAY"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "VTEC": [
+      "/O.CON.KMTR.CF.Y.0022.000000T0000Z-261223T2000Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-23T12:00:00-08:00"
+     ],
+     "expiredReferences": [
+      "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.8677fdac162d4eabfaefd2e74ae1543428f86ea6.001.1,2026-12-21T05:40:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.094fc7bc9d49e30b8b2461282d7cb6257e454f48.001.2,2026-12-21T15:04:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d274d3accc5045000521b0bc7c6071da75846786.001.3,2026-12-21T11:02:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.4368cd3588cc0913f1e188aab6fa0ff784ad2f41.001.1,2026-12-20T21:38:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d7b00607e56ef804fe66e3615f63daaf45b09fcc.001.1,2026-12-20T09:53:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.3bd8613b3032a722d793fa32883f0e1285e9854a.001.4,2026-12-19T23:34:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.aeaa78a7cdb8414d9117ae34dc0f8b86d3b1cac2.001.1,2026-12-19T11:36:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.d54deb34aede5b1739f5480ea0fa7248fe5f3b8d.001.2,2026-12-18T22:29:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.8abc431e4892acb261bf24fe16f6658d8c67b02c.001.2,2026-12-17T20:19:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.55770a0d323cd532553f3461897d4b592c75284d.001.1,2026-12-17T19:51:00-08:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "NWS"
+     ],
+     "NationalWeatherService": [
+      "CFY"
+     ]
+    }
+   }
+  }
+ ],
+ "title": "Current watches, warnings, and advisories for 37.7749 N, 122.4194 W",
+ "updated": "2026-12-23T00:06:03+00:00"
+}

@@ -1,0 +1,13 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1797984394000,
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-16T00%3A00%3A00&endtime=2026-12-23T00%3A00%3A00&minmagnitude=3&orderby=time&limit=200&eventtype=earthquake&latitude=39.7392&longitude=-104.9903&maxradiuskm=100",
+  "title": "USGS Earthquakes",
+  "status": 200,
+  "api": "2.8.4",
+  "limit": 200,
+  "offset": 1
+ },
+ "features": []
+}

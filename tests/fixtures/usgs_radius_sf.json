@@ -1,0 +1,222 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1797984394000,
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-16T00%3A00%3A00&endtime=2026-12-23T00%3A00%3A00&minmagnitude=2.5&orderby=time&limit=200&eventtype=earthquake&latitude=37.7749&longitude=-122.4194&maxradiuskm=200",
+  "title": "USGS Earthquakes",
+  "status": 200,
+  "api": "2.8.4",
+  "limit": 200,
+  "offset": 1
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 3.76,
+    "place": "3 km NE of San Ramon, CA",
+    "time": 1797981813440,
+    "updated": 1797984161895,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75482216",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=nc75482216&format=geojson",
+    "felt": 756,
+    "cdi": 3.8,
+    "mmi": 3.752,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 505,
+    "net": "nc",
+    "code": "75482216",
+    "ids": ",nc75482216,us7000u7zl,",
+    "sources": ",nc,us,",
+    "types": ",dyfi,focal-mechanism,nearby-cities,origin,phase-data,scitech-link,shakemap,",
+    "nst": 103,
+    "dmin": 0.01902,
+    "rms": 0.15,
+    "gap": 32,
+    "magType": "mw",
+    "type": "earthquake",
+    "title": "M 3.8 - 3 km NE of San Ramon, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.953330993652,
+     37.7931671142578,
+     9.14000034332275
+    ]
+   },
+   "id": "nc75482216"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 2.65,
+    "place": "3 km NE of San Ramon, CA",
+    "time": 1797969395810,
+    "updated": 1797982946576,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75482091",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=nc75482091&format=geojson",
+    "felt": 70,
+    "cdi": 3.8,
+    "mmi": null,
+    "alert": null,
+    "status": "automatic",
+    "tsunami": 0,
+    "sig": 135,
+    "net": "nc",
+    "code": "75482091",
+    "ids": ",nc75482091,us7000u7y2,",
+    "sources": ",nc,us,",
+    "types": ",dyfi,focal-mechanism,nearby-cities,origin,phase-data,scitech-link,",
+    "nst": 67,
+    "dmin": 0.01736,
+    "rms": 0.1,
+    "gap": 49,
+    "magType": "md",
+    "type": "earthquake",
+    "title": "M 2.7 - 3 km NE of San Ramon, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.949333190918,
+     37.7958335876465,
+     7.73999977111816
+    ]
+   },
+   "id": "nc75482091"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 2.9,
+    "place": "11 km SSW of Tres Pinos, CA",
+    "time": 1797779731940,
+    "updated": 1797803076040,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75481171",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=nc75481171&format=geojson",
+    "felt": 2,
+    "cdi": 2.7,
+    "mmi": null,
+    "alert": null,
+    "status": "automatic",
+    "tsunami": 0,
+    "sig": 130,
+    "net": "nc",
+    "code": "75481171",
+    "ids": ",nc75481171,us7000u7fs,",
+    "sources": ",nc,us,",
+    "types": ",dyfi,focal-mechanism,nearby-cities,origin,phase-data,scitech-link,",
+    "nst": 65,
+    "dmin": 0.01587,
+    "rms": 0.26,
+    "gap": 24,
+    "magType": "md",
+    "type": "earthquake",
+    "title": "M 2.9 - 11 km SSW of Tres Pinos, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.362831115723,
+     36.6985015869141,
+     5.15999984741211
+    ]
+   },
+   "id": "nc75481171"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 2.77,
+    "place": "9 km NE of Gilroy, CA",
+    "time": 1797611817590,
+    "updated": 1797630757980,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75480211",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=nc75480211&format=geojson",
+    "felt": 34,
+    "cdi": 3.4,
+    "mmi": null,
+    "alert": null,
+    "status": "automatic",
+    "tsunami": 0,
+    "sig": 130,
+    "net": "nc",
+    "code": "75480211",
+    "ids": ",nc75480211,us7000u73w,",
+    "sources": ",nc,us,",
+    "types": ",dyfi,focal-mechanism,nearby-cities,origin,phase-data,scitech-link,",
+    "nst": 72,
+    "dmin": 0.03462,
+    "rms": 0.13,
+    "gap": 44,
+    "magType": "md",
+    "type": "earthquake",
+    "title": "M 2.8 - 9 km NE of Gilroy, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -121.49666595459,
+     37.058666229248,
+     3.59999990463257
+    ]
+   },
+   "id": "nc75480211"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 2.66,
+    "place": "7 km NW of The Geysers, CA",
+    "time": 1797483037290,
+    "updated": 1797483369950,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75479351",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=nc75479351&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "automatic",
+    "tsunami": 0,
+    "sig": 109,
+    "net": "nc",
+    "code": "75479351",
+    "ids": ",nc75479351,",
+    "sources": ",nc,",
+    "types": ",focal-mechanism,nearby-cities,origin,phase-data,",
+    "nst": 63,
+    "dmin": 0.003641,
+    "rms": 0.06,
+    "gap": 26,
+    "magType": "md",
+    "type": "earthquake",
+    "title": "M 2.7 - 7 km NW of The Geysers, CA"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -122.812835693359,
+     38.8263320922852,
+     2
+    ]
+   },
+   "id": "nc75479351"
+  }
+ ],
+ "bbox": [
+  -122.81283569336,
+  36.698501586914,
+  2,
+  -121.36283111572,
+  38.826332092285,
+  9.1400003433228
+ ]
+}

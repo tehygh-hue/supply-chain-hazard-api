@@ -1,0 +1,119 @@
+{
+ "@context": [
+  "https://geojson.org/geojson-ld/geojson-context.jsonld",
+  {
+   "@version": "1.1",
+   "wx": "https://api.weather.gov/ontology#",
+   "@vocab": "https://api.weather.gov/ontology#"
+  }
+ ],
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0677e5fa7d928c859854b1716cbedbb72669fb58.003.1",
+   "type": "Feature",
+   "geometry": null,
+   "properties": {
+    "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.0677e5fa7d928c859854b1716cbedbb72669fb58.003.1",
+    "@type": "wx:Alert",
+    "id": "urn:oid:2.49.0.1.840.0.0677e5fa7d928c859854b1716cbedbb72669fb58.003.1",
+    "areaDesc": "Chambers, TX; Grimes, TX; Harris, TX; Liberty, TX; Montgomery, TX; Polk, TX; San Jacinto, TX; Walker, TX",
+    "geocode": {
+     "SAME": [
+      "048071",
+      "048185",
+      "048201",
+      "048291",
+      "048339",
+      "048373",
+      "048407",
+      "048471"
+     ],
+     "UGC": [
+      "TXC071",
+      "TXC185",
+      "TXC201",
+      "TXC291",
+      "TXC339",
+      "TXC373",
+      "TXC407",
+      "TXC471"
+     ]
+    },
+    "affectedZones": [
+     "https://api.weather.gov/zones/county/TXC071",
+     "https://api.weather.gov/zones/county/TXC185",
+     "https://api.weather.gov/zones/county/TXC201",
+     "https://api.weather.gov/zones/county/TXC291",
+     "https://api.weather.gov/zones/county/TXC339",
+     "https://api.weather.gov/zones/county/TXC373",
+     "https://api.weather.gov/zones/county/TXC407",
+     "https://api.weather.gov/zones/county/TXC471"
+    ],
+    "references": [
+     {
+      "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.40a250e01a2f0ee10cadc4e562790a35383b6c53.001.1",
+      "identifier": "urn:oid:2.49.0.1.840.0.40a250e01a2f0ee10cadc4e562790a35383b6c53.001.1",
+      "sender": "w-nws.webmaster@noaa.gov",
+      "sent": "2026-12-22T14:38:00-06:00"
+     }
+    ],
+    "sent": "2026-12-22T16:55:00-06:00",
+    "effective": "2026-12-22T16:55:00-06:00",
+    "onset": "2026-12-22T16:55:00-06:00",
+    "expires": "2026-12-22T21:00:00-06:00",
+    "ends": "2026-12-22T21:00:00-06:00",
+    "status": "Actual",
+    "messageType": "Update",
+    "category": "Met",
+    "severity": "Extreme",
+    "certainty": "Possible",
+    "urgency": "Future",
+    "event": "Tornado Watch",
+    "sender": "w-nws.webmaster@noaa.gov",
+    "senderName": "NWS Houston/Galveston TX",
+    "headline": "Tornado Watch issued December 22 at 4:55PM CST until December 22 at 9:00PM CST by NWS Houston/Galveston TX",
+    "description": "Tornado Watch 732 remains valid until 9 PM CST this evening for\nthe following areas\n\nIn Texas this watch includes 8 counties\n\nIn southeast Texas\n\nChambers              Grimes                Harris\nLiberty               Montgomery            Polk\nSan Jacinto           Walker\n\nThis includes the cities of Anahuac, Cleveland, Coldspring,\nConroe, Corrigan, Dayton, Houston, Huntsville, Liberty,\nLivingston, Mont Belvieu, Navasota, Old River-Winfree, Shepherd,\nStowell, The Woodlands, and Winnie.",
+    "instruction": null,
+    "response": "Monitor",
+    "note": null,
+    "parameters": {
+     "AWIPSidentifier": [
+      "WCNHGX"
+     ],
+     "WMOidentifier": [
+      "WWUS64 KHGX 222255"
+     ],
+     "BLOCKCHANNEL": [
+      "EAS",
+      "NWEM",
+      "CMAS"
+     ],
+     "EAS-ORG": [
+      "WXR"
+     ],
+     "VTEC": [
+      "/O.CON.KHGX.TO.A.0732.000000T0000Z-261223T0300Z/"
+     ],
+     "eventEndingTime": [
+      "2026-12-22T21:00:00-06:00"
+     ]
+    },
+    "scope": "Public",
+    "code": "IPAWSv1.0",
+    "language": "en-US",
+    "web": "http://www.weather.gov",
+    "eventCode": {
+     "SAME": [
+      "TOA"
+     ],
+     "NationalWeatherService": [
+      "TOA"
+     ]
+    }
+   }
+  }
+ ],
+ "title": "Current watches, warnings, and advisories for 29.7604 N, 95.3698 W",
+ "updated": "2026-12-23T00:06:03+00:00"
+}

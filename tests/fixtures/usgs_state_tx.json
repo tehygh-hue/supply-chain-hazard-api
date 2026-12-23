@@ -1,0 +1,142 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generated": 1797984394000,
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-16T00%3A00%3A00&endtime=2026-12-23T00%3A00%3A00&minmagnitude=3&orderby=time&limit=200&eventtype=earthquake&minlatitude=25.84&maxlatitude=36.5&minlongitude=-106.65&maxlongitude=-93.51",
+  "title": "USGS Earthquakes",
+  "status": 200,
+  "api": "2.8.4",
+  "limit": 200,
+  "offset": 1
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 3,
+    "place": "57 km S of Whites City, New Mexico",
+    "time": 1797710925127,
+    "updated": 1797819854888,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/tx2026yxrret",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=tx2026yxrret&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 138,
+    "net": "tx",
+    "code": "2026yxrret",
+    "ids": ",us7000u7bd,tx2026yxrret,",
+    "sources": ",us,tx,",
+    "types": ",origin,phase-data,",
+    "nst": 53,
+    "dmin": 0,
+    "rms": 0.3,
+    "gap": 66,
+    "magType": "ml",
+    "type": "earthquake",
+    "title": "M 3.0 - 57 km S of Whites City, New Mexico"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.449,
+     31.663,
+     6.8689
+    ]
+   },
+   "id": "tx2026yxrret"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 3,
+    "place": "6 km WNW of Loving, New Mexico",
+    "time": 1797600815131,
+    "updated": 1797635609167,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u72i",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u72i&format=geojson",
+    "felt": 12,
+    "cdi": 2.9,
+    "mmi": null,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 142,
+    "net": "us",
+    "code": "7000u72i",
+    "ids": ",us7000u72i,",
+    "sources": ",us,",
+    "types": ",dyfi,origin,phase-data,",
+    "nst": 32,
+    "dmin": 0.21,
+    "rms": 0.32,
+    "gap": 154,
+    "magType": "ml",
+    "type": "earthquake",
+    "title": "M 3.0 - 6 km WNW of Loving, New Mexico"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.152,
+     32.3149,
+     8.386
+    ]
+   },
+   "id": "us7000u72i"
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "mag": 3.6,
+    "place": "34 km NW of Whites City, New Mexico",
+    "time": 1797497396694,
+    "updated": 1797583957616,
+    "tz": null,
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6rn",
+    "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u6rn&format=geojson",
+    "felt": null,
+    "cdi": null,
+    "mmi": 4.35,
+    "alert": null,
+    "status": "reviewed",
+    "tsunami": 0,
+    "sig": 199,
+    "net": "us",
+    "code": "7000u6rn",
+    "ids": ",us7000u6rn,",
+    "sources": ",us,",
+    "types": ",origin,phase-data,shakemap,",
+    "nst": 41,
+    "dmin": 0.305,
+    "rms": 0.48,
+    "gap": 74,
+    "magType": "ml",
+    "type": "earthquake",
+    "title": "M 3.6 - 34 km NW of Whites City, New Mexico"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.6628,
+     32.3667,
+     8.858
+    ]
+   },
+   "id": "us7000u6rn"
+  }
+ ],
+ "bbox": [
+  -104.6628,
+  31.663,
+  6.8689,
+  -104.152,
+  32.3667,
+  8.858
+ ]
+}
