@@ -7,14 +7,14 @@
       "name": "US Supply-Chain Disruption & Hazard Alert API"
     },
     "license": {
-      "name": "Commercial API - RapidAPI / API.market listing"
+      "name": "Commercial API - API.market listing"
     },
     "version": "1.0.0"
   },
   "servers": [
     {
       "url": "/",
-      "description": "Current host (RapidAPI / API.market gateway or direct deployment)"
+      "description": "Current host (API.market gateway or direct deployment)"
     }
   ],
   "paths": {
@@ -279,22 +279,6 @@
               "title": "As Of"
             },
             "description": "Reference time (ISO 8601, e.g. `2026-12-23T00:00:00Z` or date `2026-12-23`). Default: now (UTC)."
-          },
-          {
-            "name": "X-RapidAPI-Proxy-Secret",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Rapidapi-Proxy-Secret"
-            }
           }
         ],
         "responses": {
@@ -617,22 +601,6 @@
               "title": "As Of"
             },
             "description": "Reference time (ISO 8601, e.g. `2026-12-23T00:00:00Z`). Default: now (UTC)."
-          },
-          {
-            "name": "X-RapidAPI-Proxy-Secret",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Rapidapi-Proxy-Secret"
-            }
           }
         ],
         "responses": {
@@ -856,22 +824,6 @@
               "title": "As Of"
             },
             "description": "Reference time (ISO 8601, e.g. `2026-12-23T00:00:00Z`). Default: now (UTC)."
-          },
-          {
-            "name": "X-RapidAPI-Proxy-Secret",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "title": "X-Rapidapi-Proxy-Secret"
-            }
           }
         ],
         "responses": {
@@ -1001,3 +953,4 @@
     }
   ]
 }
+

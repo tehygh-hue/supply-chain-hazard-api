@@ -1,5 +1,7 @@
 # API.market Listing — US Supply-Chain Disruption & Hazard Alert API
 
+> Status (2026-12-25): submitted to API.market — **In Review** (re-submitted 2026-12-24). Active plans: **Free trial** $0 · 50 calls / 7 days (HARD) · **Pro** $19/mo · 1,000 · **Ultra** $49/mo · 5,000. Live health: https://supply-chain-hazard-api.onrender.com/health · Catalog: https://tehygh-hue.github.io/b2b-api-mcp-hub/#supply-chain-hazard
+
 English listing copy for API.market (20% fee, same-day payout, auto-generated MCP endpoint from OpenAPI).
 
 ## Listing fields
@@ -89,7 +91,7 @@ calls and no login is needed. `as_of=YYYY-MM-DD` or an ISO 8601 datetime pins th
 
 | Plan | Price | Quota | Notes |
 | --- | --- | --- | --- |
-| **Free** | $0 / mo | 20 requests / month | Evaluation, single facility lookup |
+| **Free trial** | $0 | 50 calls / 7 days (HARD) | Evaluation, single facility lookup |
 | **Pro** | $19 / mo | 1,000 requests / month | Ops dashboards, daily facility polling, Slack bots, n8n |
 | **Ultra** | $49 / mo | 5,000 requests / month | Multi-site monitoring, ERP automation, agent workflows, every 30 min |
 
