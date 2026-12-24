@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "US Supply-Chain Disruption & Hazard Alert API",
-    "description": "\n**One call turns two official US hazard feeds into a supply-chain decision: a 0-100\n`disruption_risk_score` and an `operational_action` (`HALT_DISPATCH` · `REROUTE_AND_PREPARE` ·\n`MONITOR` · `NORMAL`) for any warehouse, factory, port, store or data center.**\n\nUS Supply-Chain Disruption & Hazard Alert API sits on top of two **official, keyless U.S. government APIs** and\nturns them into a **decision layer** for supply-chain ERP, n8n / Slack bots and AI agents (MCP):\n\n- **NWS / NOAA Active Alerts API** (`https://api.weather.gov/alerts/active`) — active hurricane, tornado, flood,\n  winter storm, wildfire, extreme heat, wind and thunderstorm alerts with severity / urgency / certainty.\n- **USGS Earthquake API** (`https://earthquake.usgs.gov/fdsnws/event/1/query`) — recent earthquakes with\n  magnitude, depth, distance, tsunami flag and USGS PAGER alert level.\n\n### Decision outputs\n\n- **`disruption_risk_score` (0-100)** — deterministic, auditable fusion:\n  `min(100, weather_alert_points (max 50) + earthquake_points (max 40) + compound_hazard_points (max 10))`.\n  Every component is returned with its own breakdown (`components` + `reasons`).\n- **`operational_action`** — the machine branch for ERP / workflows:\n  `HALT_DISPATCH` (80-100, P1) · `REROUTE_AND_PREPARE` (55-79, P2) · `MONITOR` (25-54, P3) · `NORMAL` (0-24, P4),\n  each with `steps[]` and `review_within_hours`.\n- **Structured JSON for MCP / n8n / ERP** — stable `operationId`s, fixed vocabulary, and an envelope with\n  `summary`, `components`, `weather_alerts[]`, `earthquakes[]`, `evidence` and `disclaimer`.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata, scoring model, endpoint list |\n| GET | `/v1/facility-risk` | `facility_disruption_risk` | Facility-level `disruption_risk_score` (0-100) + `operational_action` from coordinates+radius or a state code |\n| GET | `/v1/alerts` | `active_hazard_alerts` | Active NWS/NOAA hazard alerts by state or point, filterable and scored (`alert_points` 0-50) |\n| GET | `/v1/earthquakes` | `recent_earthquakes` | Recent USGS earthquakes by radius or state, with distance and `earthquake_points` (0-40) |\n\n### Location modes (`/v1/facility-risk`, `/v1/earthquakes`, `/v1/alerts`)\n\n- **Coordinates**: `lat` + `lon` + `radius_km` (1-500, default 100).\n  - Earthquakes: USGS radius query; proximity decays from 1.0 (inside 10% of radius) to 0.5 at the radius edge.\n  - NWS alerts: authoritative NWS **point** query (`alerts/active?point=lat,lon`) for every alert affecting the\n    exact point (including zone-based alerts with no polygon), plus polygonal alerts from candidate states whose\n    polygon comes within `radius_km` (proximity decays 1.0 to 0.5).\n- **State**: a 2-letter state code (`TX`, `CA`, `FL`, `DC`, `PR`, ...). Screening-level: all active NWS alerts in the\n  state and all USGS earthquakes inside the state bounding box in the window (state quake proximity factor 0.8).\n  Coordinates give a sharper facility-level answer.\n\n### Honest limits\n\n- **Informational only — not safety, legal or financial advice.** Always follow local emergency-management\n  instructions and the original NWS warning text / USGS event page (`url`, `api_url`).\n- NWS zone-based alerts (no GeoJSON polygon) are matched spatially only for the exact `point` query; the\n  radius extension covers polygonal warnings (severe thunderstorm, tornado, flash flood, etc.).\n- State bounding boxes and point->state inference are approximate (coastlines/islands simplified).\n- Earthquakes are filtered by `window_days` (default 7, max 30) and `min_magnitude` (default 3.0); the score uses\n  the highest-scoring event, not a sum. Upstream responses are cached in-process for 5 minutes.\n- Independent tool, not affiliated with USGS, NOAA or the National Weather Service.\n",
+    "description": "\n**One call turns two official US hazard feeds into a supply-chain decision: a 0-100\n`disruption_risk_score` and an `operational_action` (`HALT_DISPATCH` · `REROUTE_AND_PREPARE` ·\n`MONITOR` · `NORMAL`) for any warehouse, factory, port, store or data center.**\n\nUS Supply-Chain Disruption & Hazard Alert API sits on top of two **official, keyless U.S. government APIs** and\nturns them into a **decision layer** for supply-chain ERP, n8n / Slack bots and AI agents (MCP):\n\n- **NWS / NOAA Active Alerts API** (`https://api.weather.gov/alerts/active`) — active hurricane, tornado, flood,\n  winter storm, wildfire, extreme heat, wind and thunderstorm alerts with severity / urgency / certainty.\n- **USGS Earthquake API** (`https://earthquake.usgs.gov/fdsnws/event/1/query`) — recent earthquakes with\n  magnitude, depth, distance, tsunami flag and USGS PAGER alert level.\n\n### Decision outputs\n\n- **`disruption_risk_score` (0-100)** — deterministic, auditable fusion:\n  `min(100, weather_alert_points (max 80) + earthquake_points (max 40) + compound_hazard_points (max 10))`.\n  Every component is returned with its own breakdown (`components` + `reasons`).\n- **`operational_action`** — the machine branch for ERP / workflows:\n  `HALT_DISPATCH` (80-100, P1) · `REROUTE_AND_PREPARE` (55-79, P2) · `MONITOR` (25-54, P3) · `NORMAL` (0-24, P4),\n  each with `steps[]` and `review_within_hours`.\n- **Structured JSON for MCP / n8n / ERP** — stable `operationId`s, fixed vocabulary, and an envelope with\n  `summary`, `components`, `weather_alerts[]`, `earthquakes[]`, `evidence` and `disclaimer`.\n\n### Endpoints\n\n| Method | Path | operationId (MCP tool name) | Purpose |\n| --- | --- | --- | --- |\n| GET | `/health` | `health_check` | Liveness probe |\n| GET | `/` | `service_index` | Service metadata, scoring model, endpoint list |\n| GET | `/v1/facility-risk` | `facility_disruption_risk` | Facility-level `disruption_risk_score` (0-100) + `operational_action` from coordinates+radius or a state code |\n| GET | `/v1/alerts` | `active_hazard_alerts` | Active NWS/NOAA hazard alerts by state or point, filterable and scored (`alert_points` 0-80) |\n| GET | `/v1/earthquakes` | `recent_earthquakes` | Recent USGS earthquakes by radius or state, with distance and `earthquake_points` (0-40) |\n\n### Location modes (`/v1/facility-risk`, `/v1/earthquakes`, `/v1/alerts`)\n\n- **Coordinates**: `lat` + `lon` + `radius_km` (1-500, default 100).\n  - Earthquakes: USGS radius query; proximity decays from 1.0 (inside 10% of radius) to 0.5 at the radius edge.\n  - NWS alerts: authoritative NWS **point** query (`alerts/active?point=lat,lon`) for every alert affecting the\n    exact point (including zone-based alerts with no polygon), plus polygonal alerts from candidate states whose\n    polygon comes within `radius_km` (proximity decays 1.0 to 0.5).\n- **State**: a 2-letter state code (`TX`, `CA`, `FL`, `DC`, `PR`, ...). Screening-level: all active NWS alerts in the\n  state and all USGS earthquakes inside the state bounding box in the window (state quake proximity factor 0.8).\n  Coordinates give a sharper facility-level answer.\n\n### Honest limits\n\n- **Informational only — not safety, legal or financial advice.** Always follow local emergency-management\n  instructions and the original NWS warning text / USGS event page (`url`, `api_url`).\n- NWS zone-based alerts (no GeoJSON polygon) are matched spatially only for the exact `point` query; the\n  radius extension covers polygonal warnings (severe thunderstorm, tornado, flash flood, etc.).\n- State bounding boxes and point->state inference are approximate (coastlines/islands simplified).\n- Earthquakes are filtered by `window_days` (default 7, max 30) and `min_magnitude` (default 3.0); the score uses\n  the highest-scoring event, not a sum. Upstream responses are cached in-process for 5 minutes.\n- Independent tool, not affiliated with USGS, NOAA or the National Weather Service.\n",
     "contact": {
       "name": "US Supply-Chain Disruption & Hazard Alert API"
     },
@@ -28,13 +28,28 @@
         "operationId": "service_index",
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Service index",
             "content": {
               "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Service Index"
+                },
+                "example": {
+                  "service": "supply-chain-hazard",
+                  "name": "US Supply-Chain Disruption & Hazard Alert API",
+                  "version": "1.0.0",
+                  "endpoints": [
+                    "GET /health",
+                    "GET /v1/facility-risk",
+                    "GET /v1/alerts",
+                    "GET /v1/earthquakes"
+                  ],
+                  "sources": [
+                    "api.weather.gov/alerts/active",
+                    "earthquake.usgs.gov/fdsnws/event/1/query"
+                  ]
                 }
               }
             }
@@ -52,13 +67,22 @@
         "operationId": "health_check",
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "Liveness probe",
             "content": {
               "application/json": {
                 "schema": {
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Health Check"
+                },
+                "example": {
+                  "status": "ok",
+                  "service": "supply-chain-hazard",
+                  "version": "1.0.0",
+                  "sources": [
+                    "api.weather.gov/alerts/active",
+                    "earthquake.usgs.gov/fdsnws/event/1/query"
+                  ]
                 }
               }
             }
@@ -72,7 +96,7 @@
           "facility-risk"
         ],
         "summary": "Facility disruption_risk_score (0-100) and operational_action",
-        "description": "Score one warehouse / factory / port / store / data center from its **coordinates + radius** (`lat`, `lon`, `radius_km`) or **state code** (`state`). Fuses active NWS/NOAA alerts affecting the facility (`weather_alert` component, 0-50: max `alert_points` over active alerts, where alert_points = severity base x urgency factor x certainty factor x hazard category weight x proximity factor) and recent USGS earthquakes in the area (`earthquake` component, 0-40: magnitude base x proximity factor x recency factor + tsunami/PAGER boost), plus a `compound_hazard` bonus (0-10). Returns `disruption_risk_score` (0-100), `risk_band`, `operational_action` (`code`: HALT_DISPATCH | REROUTE_AND_PREPARE | MONITOR | NORMAL, `priority`, `steps[]`, `review_within_hours`), `components` with full breakdowns, `reasons[]`, the affecting `weather_alerts[]` and `earthquakes[]`, `summary` and `evidence`. Use for MCP agents, ERP workflows and n8n/Slack alerts.",
+        "description": "Score one warehouse / factory / port / store / data center from its **coordinates + radius** (`lat`, `lon`, `radius_km`) or **state code** (`state`). Fuses active NWS/NOAA alerts affecting the facility (`weather_alert` component, 0-80: max `alert_points` over active alerts, where alert_points = severity base x urgency factor x certainty factor x hazard category weight x proximity factor, and an Extreme + Immediate alert is floored at 80 = HALT_DISPATCH) and recent USGS earthquakes in the area (`earthquake` component, 0-40: magnitude base x proximity factor x recency factor + tsunami/PAGER boost), plus a `compound_hazard` bonus (0-10). Returns `disruption_risk_score` (0-100), `risk_band`, `operational_action` (`code`: HALT_DISPATCH | REROUTE_AND_PREPARE | MONITOR | NORMAL, `priority`, `steps[]`, `review_within_hours`), `components` with full breakdowns, `reasons[]`, the affecting `weather_alerts[]` and `earthquakes[]`, `summary` and `evidence`. Use for MCP agents, ERP workflows and n8n/Slack alerts.",
         "operationId": "facility_disruption_risk",
         "parameters": [
           {
@@ -275,13 +299,59 @@
         ],
         "responses": {
           "200": {
-            "description": "disruption_risk_score, operational_action with steps, auditable components, affecting weather alerts and earthquakes, summary counts and evidence (upstream queries and window).",
+            "description": "disruption_risk_score, operational_action with steps, auditable components, weather alerts, earthquakes, summary and evidence.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Facility Disruption Risk"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "supply-chain-hazard",
+                  "endpoint": "facility_disruption_risk",
+                  "request_id": "4f2a1c9b7e10",
+                  "generated_at": "2026-12-23T00:00:00Z",
+                  "as_of": "2026-12-23T00:00:00Z",
+                  "disruption_risk_score": 41,
+                  "risk_band": "moderate",
+                  "operational_action_code": "MONITOR",
+                  "operational_action": {
+                    "code": "MONITOR",
+                    "priority": "P3",
+                    "risk_band": "moderate",
+                    "review_within_hours": 12
+                  },
+                  "components": {
+                    "weather_alert": {
+                      "points": 31,
+                      "max_points": 80
+                    },
+                    "earthquake": {
+                      "points": 0,
+                      "max_points": 40
+                    },
+                    "compound_hazard": {
+                      "points": 10,
+                      "max_points": 10
+                    },
+                    "raw_total": 41,
+                    "capped": false
+                  },
+                  "weather_alerts": [
+                    {
+                      "alert_id": "urn:oid:flood-warning-1",
+                      "event": "Flood Warning",
+                      "severity": "Severe",
+                      "urgency": "Immediate",
+                      "certainty": "Observed",
+                      "hazard_category": "flood",
+                      "alert_points": 31,
+                      "match_basis": "point"
+                    }
+                  ],
+                  "earthquakes": []
                 }
               }
             }
@@ -305,7 +375,7 @@
           "alerts"
         ],
         "summary": "Active NWS/NOAA hazard alerts (scored, filterable)",
-        "description": "List active NWS/NOAA alerts for a **state** (`state=CA` or comma-separated `state=CA,NV`, up to 5) or for an exact **point** (`lat` + `lon`, NWS point query). Each alert is normalized (`alert_id`, `event`, `hazard_category`, `severity`, `urgency`, `certainty`, `area_desc`, `state_codes`, `expires`, `headline`, `instruction`, `api_url`) and scored with `alert_points` (0-50, same formula as /v1/facility-risk) plus an auditable `alert_score.components` breakdown. Filter by `severity`, `urgency`, `certainty`, `hazard_category`, `event` text and `min_points`; sort by `risk` (default) or `time`.",
+        "description": "List active NWS/NOAA alerts for a **state** (`state=CA` or comma-separated `state=CA,NV`, up to 5) or for an exact **point** (`lat` + `lon`, NWS point query). Each alert is normalized (`alert_id`, `event`, `hazard_category`, `severity`, `urgency`, `certainty`, `area_desc`, `state_codes`, `expires`, `headline`, `instruction`, `api_url`) and scored with `alert_points` (0-80, same formula as /v1/facility-risk) plus an auditable `alert_score.components` breakdown. Filter by `severity`, `urgency`, `certainty`, `hazard_category`, `event` text and `min_points`; sort by `risk` (default) or `time`.",
         "operationId": "active_hazard_alerts",
         "parameters": [
           {
@@ -472,13 +542,13 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 50,
+              "maximum": 80,
               "minimum": 0,
-              "description": "Only return alerts with at least this many alert_points.",
+              "description": "Only return alerts with at least this many alert_points (0-80; Extreme+Immediate alerts score at least 80).",
               "default": 0,
               "title": "Min Points"
             },
-            "description": "Only return alerts with at least this many alert_points."
+            "description": "Only return alerts with at least this many alert_points (0-80; Extreme+Immediate alerts score at least 80)."
           },
           {
             "name": "include_expired",
@@ -567,13 +637,39 @@
         ],
         "responses": {
           "200": {
-            "description": "Summary counts (severity/urgency/certainty/hazard category), scored alert records and evidence (upstream queries).",
+            "description": "Summary counts, scored alert records and evidence.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Active Hazard Alerts"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "supply-chain-hazard",
+                  "endpoint": "active_hazard_alerts",
+                  "request_id": "8b1d3e5f6a70",
+                  "generated_at": "2026-12-23T00:00:00Z",
+                  "summary": {
+                    "alerts_retrieved": 47,
+                    "alerts_matched": 42,
+                    "alerts_returned": 2
+                  },
+                  "alerts": [
+                    {
+                      "alert_id": "urn:oid:flood-warning-1",
+                      "event": "Flood Warning",
+                      "hazard_category": "flood",
+                      "severity": "Severe",
+                      "urgency": "Immediate",
+                      "certainty": "Observed",
+                      "expires": "2026-12-24T12:00:00Z",
+                      "ends": "2026-12-25T00:00:00Z",
+                      "expiry_field": "ends",
+                      "alert_points": 36
+                    }
+                  ]
                 }
               }
             }
@@ -780,13 +876,37 @@
         ],
         "responses": {
           "200": {
-            "description": "Summary (max/mean magnitude, magnitude bands, tsunami and PAGER counts), earthquake records and evidence.",
+            "description": "Summary, earthquake records and evidence.",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "object",
                   "additionalProperties": true,
                   "title": "Response Recent Earthquakes"
+                },
+                "example": {
+                  "api_version": "1.0.0",
+                  "service": "supply-chain-hazard",
+                  "endpoint": "recent_earthquakes",
+                  "request_id": "9c2e4f6a8b01",
+                  "generated_at": "2026-12-23T00:00:00Z",
+                  "summary": {
+                    "earthquakes_returned": 1,
+                    "max_magnitude": 4.2
+                  },
+                  "earthquakes": [
+                    {
+                      "event_id": "nc75482216",
+                      "magnitude": 4.2,
+                      "place": "3 km NE of San Ramon, CA",
+                      "time_utc": "2026-12-22T23:20:00Z",
+                      "depth_km": 8.1,
+                      "tsunami": false,
+                      "distance_km": 41.0,
+                      "hours_since_event": 0.61,
+                      "earthquake_points": 22
+                    }
+                  ]
                 }
               }
             }

@@ -3,7 +3,7 @@
 Two official, keyless U.S. government feeds are normalized and fused into a
 facility-level decision layer:
 
-  * NWS / NOAA Active Alerts  (api.weather.gov/alerts/active)  -> alert_points (0-50)
+  * NWS / NOAA Active Alerts  (api.weather.gov/alerts/active)  -> alert_points (0-80)
   * USGS Earthquake API       (earthquake.usgs.gov/fdsnws)     -> earthquake_points (0-40)
   * compound hazard bonus                                       -> +0-10
 
@@ -92,9 +92,13 @@ HAZARD_WEIGHTS: dict[str, float] = {
     "other": 0.5,
 }
 
-MAX_WEATHER_POINTS = 50
+MAX_WEATHER_POINTS = 80
 MAX_EARTHQUAKE_POINTS = 40
 MAX_COMPOUND_POINTS = 10
+# Escalation floor: an active Extreme-severity + Immediate-urgency NWS warning (e.g. Tornado
+# Warning, Hurricane Warning, Flash Flood Emergency) is by itself a HALT_DISPATCH signal, so its
+# alert_points are floored to the top band (>= 80). Ordinary alerts keep the base 0-50 scale.
+EXTREME_IMMEDIATE_MIN_POINTS = 80
 
 PAGER_ALERT_BOOST: dict[str, int] = {"green": 0, "yellow": 2, "orange": 4, "red": 5}
 TSUNAMI_BOOST = 5
@@ -231,7 +235,7 @@ SCORING_MODEL: dict[str, Any] = {
     "disruption_risk_score": {
         "range": "0-100",
         "formula": "min(100, weather_alert_points + earthquake_points + compound_hazard_points)",
-        "weather_alert_points": {"max": MAX_WEATHER_POINTS, "basis": "max alert_points over active NWS alerts affecting the facility"},
+        "weather_alert_points": {"max": MAX_WEATHER_POINTS, "basis": "max alert_points over active NWS alerts affecting the facility (Extreme+Immediate floored at 80)"},
         "earthquake_points": {"max": MAX_EARTHQUAKE_POINTS, "basis": "max event_points over USGS earthquakes in radius/state inside window_days"},
         "compound_hazard_points": {
             "max": MAX_COMPOUND_POINTS,
@@ -242,7 +246,11 @@ SCORING_MODEL: dict[str, Any] = {
         },
     },
     "alert_points": {
-        "formula": "min(50, round_half_up(severity_base * urgency_factor * certainty_factor * hazard_weight * proximity_factor))",
+        "formula": "min(80, round_half_up(severity_base * urgency_factor * certainty_factor * hazard_weight * proximity_factor)); Extreme + Immediate alerts are floored at 80",
+        "escalation": {
+            "extreme_immediate_min_points": EXTREME_IMMEDIATE_MIN_POINTS,
+            "rule": "An active alert with severity=Extreme AND urgency=Immediate is floored to 80 alert_points, which alone reaches the HALT_DISPATCH band (score >= 80). Ordinary alerts cap at 80 but usually score 0-50; Severe/Expected typical warnings stay below 55 without earthquakes or compound bonuses.",
+        },
         "severity_base": SEVERITY_BASE,
         "urgency_factor": URGENCY_FACTOR,
         "certainty_factor": CERTAINTY_FACTOR,
@@ -657,7 +665,14 @@ def score_alert(rec: dict[str, Any], proximity_factor: float = 1.0) -> dict[str,
     category = rec.get("hazard_category") or "other"
     hazard_weight = HAZARD_WEIGHTS.get(category, HAZARD_WEIGHTS["other"])
     raw = severity_base * urgency_factor * certainty_factor * hazard_weight * proximity_factor
-    points = min(MAX_WEATHER_POINTS, round_half_up(raw))
+    base_points = round_half_up(raw)
+    extreme_immediate = (
+        clean_text(rec.get("severity")) == "Extreme" and clean_text(rec.get("urgency")) == "Immediate"
+    )
+    escalated_points = base_points
+    if extreme_immediate:
+        escalated_points = max(base_points, EXTREME_IMMEDIATE_MIN_POINTS)
+    points = min(MAX_WEATHER_POINTS, escalated_points)
     return {
         "points": points,
         "components": {
@@ -667,7 +682,10 @@ def score_alert(rec: dict[str, Any], proximity_factor: float = 1.0) -> dict[str,
             "hazard_weight": hazard_weight,
             "proximity_factor": proximity_factor,
             "raw": round(raw, 3),
-            "capped": raw > MAX_WEATHER_POINTS,
+            "base_points": base_points,
+            "extreme_immediate_escalation": extreme_immediate,
+            "escalation_floor": EXTREME_IMMEDIATE_MIN_POINTS if extreme_immediate else None,
+            "capped": escalated_points > MAX_WEATHER_POINTS,
         },
         "reason": (
             f"{rec.get('event') or 'NWS alert'} ({rec.get('severity')}/{rec.get('urgency')}/{rec.get('certainty')}, "

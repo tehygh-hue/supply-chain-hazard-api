@@ -199,8 +199,13 @@ def test_band_for_and_operational_action(score, band, code, priority):
 def test_score_alert_formula_examples():
     base = {"event": "Tornado Warning", "severity": "Extreme", "urgency": "Immediate", "certainty": "Observed", "hazard_category": "tornado"}
     s = H.score_alert(base, 1.0)
-    assert s["points"] == 50
+    # Extreme + Immediate warning is floored to the top band (80 = HALT_DISPATCH) on its own
+    assert s["points"] == 80
     assert s["components"]["severity_base"] == 50
+    assert s["components"]["raw"] == 50.0
+    assert s["components"]["base_points"] == 50
+    assert s["components"]["extreme_immediate_escalation"] is True
+    assert s["components"]["escalation_floor"] == 80
     assert s["components"]["capped"] is False
 
     coastal = {"event": "Coastal Flood Warning", "severity": "Severe", "urgency": "Expected", "certainty": "Likely", "hazard_category": "coastal_flood"}
@@ -218,11 +223,91 @@ def test_score_alert_formula_examples():
 
     # unknown tokens fall back to defaults and the points are capped at 50
     weird = {"event": "X", "severity": "Extreme", "urgency": "Immediate", "certainty": "Observed", "hazard_category": "hurricane"}
-    assert H.score_alert(weird, 1.0)["points"] == 50
+    assert H.score_alert(weird, 1.0)["points"] == 80
+
+    # Extreme urgency but NOT immediate is not escalated by the top-band floor
+    extreme_expected = {"event": "Hurricane Warning", "severity": "Extreme", "urgency": "Expected", "certainty": "Likely", "hazard_category": "hurricane"}
+    ee = H.score_alert(extreme_expected, 1.0)
+    assert ee["components"]["extreme_immediate_escalation"] is False
+    assert ee["points"] == 41  # 50 * 0.9 * 0.9 = 40.5 -> 41
+
+    # Severe + Immediate is not floored to HALT either
+    severe_immediate = dict(storm)
+    assert H.score_alert(severe_immediate, 1.0)["components"]["extreme_immediate_escalation"] is False
+
+    # Extreme + Immediate with Possible certainty still reaches the top band
+    extreme_possible = {"event": "Tornado Warning", "severity": "Extreme", "urgency": "Immediate", "certainty": "Possible", "hazard_category": "tornado"}
+    ep = H.score_alert(extreme_possible, 1.0)
+    assert ep["components"]["base_points"] == 38
+    assert ep["points"] == 80
     unknown = {"event": "X", "severity": "Bogus", "urgency": "Bogus", "certainty": "Bogus", "hazard_category": "other"}
     s_unknown = H.score_alert(unknown, 1.0)
     assert s_unknown["components"]["severity_base"] == 10
     assert s_unknown["points"] == 2  # 10 * 0.6 * 0.5 * 0.5 = 1.5 -> 2
+
+
+def test_facility_risk_weather_only_extreme_immediate_halts(client_factory):
+    """Reviewer note: weather alone must be able to reach HALT_DISPATCH (score >= 80)."""
+    alert_feature = {
+        "type": "Feature",
+        "id": "https://api.weather.gov/alerts/urn:oid:tornado-warning-1",
+        "geometry": None,
+        "properties": {
+            "id": "urn:oid:tornado-warning-1",
+            "areaDesc": "San Francisco",
+            "event": "Tornado Warning",
+            "severity": "Extreme",
+            "urgency": "Immediate",
+            "certainty": "Observed",
+            "status": "Actual",
+            "messageType": "Alert",
+            "category": "Met",
+            "sent": "2026-12-22T23:00:00Z",
+            "effective": "2026-12-22T23:00:00Z",
+            "onset": "2026-12-22T23:00:00Z",
+            "expires": "2026-12-23T02:00:00Z",
+            "ends": "2026-12-23T02:00:00Z",
+            "headline": "Tornado Warning",
+            "instruction": "Take shelter now.",
+            "response": "Shelter",
+            "senderName": "NWS San Francisco CA",
+            "web": "http://www.weather.gov",
+            "geocode": {"SAME": ["006075"], "UGC": ["CAZ006"]},
+        },
+    }
+    nws_body = {"type": "FeatureCollection", "features": [alert_feature], "metadata": {}}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        url = str(request.url)
+        if "earthquake.usgs.gov" in url:
+            return httpx.Response(200, json=EMPTY_GEOJSON)
+        if "api.weather.gov" in url:
+            return httpx.Response(200, json=nws_body)
+        return httpx.Response(404)
+
+    client = client_factory(handler)
+    r = client.get("/v1/facility-risk", params={"lat": SF[0], "lon": SF[1], "as_of": AS_OF})
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["disruption_risk_score"] == 80
+    assert body["risk_band"] == "critical"
+    assert body["operational_action_code"] == "HALT_DISPATCH"
+    assert body["operational_action"]["priority"] == "P1"
+    comp = body["components"]
+    assert comp["weather_alert"]["points"] == 80
+    assert comp["weather_alert"]["max_points"] == 80
+    assert comp["earthquake"]["points"] == 0
+    top_alert = body["weather_alerts"][0]
+    assert top_alert["event"] == "Tornado Warning"
+    assert top_alert["alert_points"] == 80
+    assert top_alert["alert_score"]["components"]["extreme_immediate_escalation"] is True
+
+    # thresholds are documented in the service index
+    idx = client.get("/").json()
+    esc = idx["scoring"]["alert_points"]["escalation"]
+    assert esc["extreme_immediate_min_points"] == 80
+    assert "HALT_DISPATCH" in esc["rule"]
+    assert idx["scoring"]["disruption_risk_score"]["weather_alert_points"]["max"] == 80
 
 
 @pytest.mark.parametrize("mag,base", [
@@ -624,6 +709,26 @@ def test_openapi_operation_ids(api):
     assert {"lat", "lon", "state", "radius_km", "window_days", "min_magnitude", "tsunami_only", "sort", "limit"} <= eq_params
 
 
+def test_openapi_response_examples(api):
+    spec = api.get("/openapi.json").json()
+    for path, methods in spec["paths"].items():
+        for method, info in methods.items():
+            if method not in ("get", "post"):
+                continue
+            content = info["responses"]["200"]["content"]["application/json"]
+            assert "example" in content, (path, method)
+            assert isinstance(content["example"], dict)
+    fac = spec["paths"]["/v1/facility-risk"]["get"]["responses"]["200"]["content"]["application/json"]["example"]
+    assert fac["disruption_risk_score"] == 41
+    assert fac["operational_action"]["code"] == "MONITOR"
+    assert fac["components"]["weather_alert"]["max_points"] == 80
+    assert fac["weather_alerts"][0]["event"] == "Flood Warning"
+    alerts = spec["paths"]["/v1/alerts"]["get"]["responses"]["200"]["content"]["application/json"]["example"]
+    assert alerts["alerts"][0]["expiry_field"] == "ends"
+    quakes = spec["paths"]["/v1/earthquakes"]["get"]["responses"]["200"]["content"]["application/json"]["example"]
+    assert quakes["earthquakes"][0]["event_id"]
+
+
 def test_static_openapi_doc_matches_app():
     static = FIX.parent.parent / "docs" / "openapi.json"
     if not static.exists():
@@ -679,7 +784,7 @@ def test_facility_risk_sf_coordinates_full(api, recorder):
 
     comp = body["components"]
     assert comp["weather_alert"]["points"] == 23
-    assert comp["weather_alert"]["max_points"] == 50
+    assert comp["weather_alert"]["max_points"] == 80
     assert comp["weather_alert"]["active_alert_count"] == 4
     assert comp["weather_alert"]["hazard_categories"] == ["coastal_flood", "flood"]
     assert comp["earthquake"]["points"] == 13
@@ -1122,7 +1227,7 @@ def test_alerts_validation_422(api, params, needle):
 def test_alerts_range_validation_422(api):
     for params in (
         {"state": "TX", "min_points": -1},
-        {"state": "TX", "min_points": 51},
+        {"state": "TX", "min_points": 81},
         {"state": "TX", "limit": 0},
         {"state": "TX", "limit": 201},
         {"lat": 95, "lon": 0},
@@ -1311,7 +1416,7 @@ def test_live_facility_risk_coordinates_smoke(live_api):
     assert body["operational_action_code"] in {"HALT_DISPATCH", "REROUTE_AND_PREPARE", "MONITOR", "NORMAL"}
     assert body["operational_action"]["code"] == body["operational_action_code"]
     comp = body["components"]
-    assert 0 <= comp["weather_alert"]["points"] <= 50
+    assert 0 <= comp["weather_alert"]["points"] <= 80
     assert 0 <= comp["earthquake"]["points"] <= 40
     assert 0 <= comp["compound_hazard"]["points"] <= 10
     assert body["disruption_risk_score"] == min(
@@ -1322,7 +1427,7 @@ def test_live_facility_risk_coordinates_smoke(live_api):
     quake_scores = [q["earthquake_points"] for q in body["earthquakes"]]
     assert quake_scores == sorted(quake_scores, reverse=True)
     for a in body["weather_alerts"]:
-        assert 0 <= a["alert_points"] <= 50
+        assert 0 <= a["alert_points"] <= 80
         assert a["alert_score"]["points"] == a["alert_points"]
     for q in body["earthquakes"]:
         assert q["event_id"]
@@ -1377,7 +1482,7 @@ def test_live_alerts_state_and_point_smoke(live_api):
     assert len(body["alerts"]) <= 5
     for a in body["alerts"]:
         assert a["event"]
-        assert 0 <= a["alert_points"] <= 50
+        assert 0 <= a["alert_points"] <= 80
         assert a["alert_score"]["points"] == a["alert_points"]
         assert a["severity"] in H.ALLOWED_SEVERITIES or a["severity"] == "Unknown"
         assert a["hazard_category"] in H.HAZARD_WEIGHTS

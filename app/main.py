@@ -47,7 +47,7 @@ turns them into a **decision layer** for supply-chain ERP, n8n / Slack bots and 
 ### Decision outputs
 
 - **`disruption_risk_score` (0-100)** — deterministic, auditable fusion:
-  `min(100, weather_alert_points (max 50) + earthquake_points (max 40) + compound_hazard_points (max 10))`.
+  `min(100, weather_alert_points (max 80) + earthquake_points (max 40) + compound_hazard_points (max 10))`.
   Every component is returned with its own breakdown (`components` + `reasons`).
 - **`operational_action`** — the machine branch for ERP / workflows:
   `HALT_DISPATCH` (80-100, P1) · `REROUTE_AND_PREPARE` (55-79, P2) · `MONITOR` (25-54, P3) · `NORMAL` (0-24, P4),
@@ -62,7 +62,7 @@ turns them into a **decision layer** for supply-chain ERP, n8n / Slack bots and 
 | GET | `/health` | `health_check` | Liveness probe |
 | GET | `/` | `service_index` | Service metadata, scoring model, endpoint list |
 | GET | `/v1/facility-risk` | `facility_disruption_risk` | Facility-level `disruption_risk_score` (0-100) + `operational_action` from coordinates+radius or a state code |
-| GET | `/v1/alerts` | `active_hazard_alerts` | Active NWS/NOAA hazard alerts by state or point, filterable and scored (`alert_points` 0-50) |
+| GET | `/v1/alerts` | `active_hazard_alerts` | Active NWS/NOAA hazard alerts by state or point, filterable and scored (`alert_points` 0-80) |
 | GET | `/v1/earthquakes` | `recent_earthquakes` | Recent USGS earthquakes by radius or state, with distance and `earthquake_points` (0-40) |
 
 ### Location modes (`/v1/facility-risk`, `/v1/earthquakes`, `/v1/alerts`)
@@ -87,6 +87,103 @@ turns them into a **decision layer** for supply-chain ERP, n8n / Slack bots and 
   the highest-scoring event, not a sum. Upstream responses are cached in-process for 5 minutes.
 - Independent tool, not affiliated with USGS, NOAA or the National Weather Service.
 """
+
+
+# OpenAPI media-type level response examples (reviewer note 2026-12-24)
+ROOT_RESPONSE_EXAMPLE = {
+    "service": "supply-chain-hazard",
+    "name": "US Supply-Chain Disruption & Hazard Alert API",
+    "version": "1.0.0",
+    "endpoints": ["GET /health", "GET /v1/facility-risk", "GET /v1/alerts", "GET /v1/earthquakes"],
+    "sources": SOURCES,
+}
+HEALTH_RESPONSE_EXAMPLE = {
+    "status": "ok",
+    "service": "supply-chain-hazard",
+    "version": "1.0.0",
+    "sources": SOURCES,
+}
+FACILITY_RISK_RESPONSE_EXAMPLE = {
+    "api_version": "1.0.0",
+    "service": "supply-chain-hazard",
+    "endpoint": "facility_disruption_risk",
+    "request_id": "4f2a1c9b7e10",
+    "generated_at": "2026-12-23T00:00:00Z",
+    "as_of": "2026-12-23T00:00:00Z",
+    "disruption_risk_score": 41,
+    "risk_band": "moderate",
+    "operational_action_code": "MONITOR",
+    "operational_action": {
+        "code": "MONITOR",
+        "priority": "P3",
+        "risk_band": "moderate",
+        "review_within_hours": 12,
+    },
+    "components": {
+        "weather_alert": {"points": 31, "max_points": 80},
+        "earthquake": {"points": 0, "max_points": 40},
+        "compound_hazard": {"points": 10, "max_points": 10},
+        "raw_total": 41,
+        "capped": False,
+    },
+    "weather_alerts": [
+        {
+            "alert_id": "urn:oid:flood-warning-1",
+            "event": "Flood Warning",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "certainty": "Observed",
+            "hazard_category": "flood",
+            "alert_points": 31,
+            "match_basis": "point",
+        }
+    ],
+    "earthquakes": [],
+}
+ALERTS_RESPONSE_EXAMPLE = {
+    "api_version": "1.0.0",
+    "service": "supply-chain-hazard",
+    "endpoint": "active_hazard_alerts",
+    "request_id": "8b1d3e5f6a70",
+    "generated_at": "2026-12-23T00:00:00Z",
+    "summary": {"alerts_retrieved": 47, "alerts_matched": 42, "alerts_returned": 2},
+    "alerts": [
+        {
+            "alert_id": "urn:oid:flood-warning-1",
+            "event": "Flood Warning",
+            "hazard_category": "flood",
+            "severity": "Severe",
+            "urgency": "Immediate",
+            "certainty": "Observed",
+            "expires": "2026-12-24T12:00:00Z",
+            "ends": "2026-12-25T00:00:00Z",
+            "expiry_field": "ends",
+            "alert_points": 36,
+        }
+    ],
+}
+EARTHQUAKES_RESPONSE_EXAMPLE = {
+    "api_version": "1.0.0",
+    "service": "supply-chain-hazard",
+    "endpoint": "recent_earthquakes",
+    "request_id": "9c2e4f6a8b01",
+    "generated_at": "2026-12-23T00:00:00Z",
+    "summary": {"earthquakes_returned": 1, "max_magnitude": 4.2},
+    "earthquakes": [
+        {
+            "event_id": "nc75482216",
+            "magnitude": 4.2,
+            "place": "3 km NE of San Ramon, CA",
+            "time_utc": "2026-12-22T23:20:00Z",
+            "depth_km": 8.1,
+            "tsunami": False,
+            "pager_alert": None,
+            "distance_km": 41.0,
+            "hours_since_event": 0.61,
+            "earthquake_points": 22,
+        }
+    ],
+}
 
 app = FastAPI(
     title="US Supply-Chain Disruption & Hazard Alert API",
@@ -169,6 +266,9 @@ def _split_csv(value: str | None) -> list[str]:
     summary="Service index",
     operation_id="service_index",
     description="Service metadata, version, endpoint list, scoring model and usage notes.",
+    responses={
+        200: {"description": "Service index", "content": {"application/json": {"example": ROOT_RESPONSE_EXAMPLE}}}
+    },
 )
 def root() -> dict[str, Any]:
     return {
@@ -211,6 +311,9 @@ def root() -> dict[str, Any]:
     summary="Health check",
     operation_id="health_check",
     description="Liveness probe. Returns status, service name, version and the live source list.",
+    responses={
+        200: {"description": "Liveness probe", "content": {"application/json": {"example": HEALTH_RESPONSE_EXAMPLE}}}
+    },
 )
 def health() -> dict[str, Any]:
     return {
@@ -229,8 +332,8 @@ def health() -> dict[str, Any]:
     description=(
         "Score one warehouse / factory / port / store / data center from its **coordinates + radius** (`lat`, `lon`, "
         "`radius_km`) or **state code** (`state`). Fuses active NWS/NOAA alerts affecting the facility "
-        "(`weather_alert` component, 0-50: max `alert_points` over active alerts, where alert_points = severity base x "
-        "urgency factor x certainty factor x hazard category weight x proximity factor) and recent USGS earthquakes in "
+        "(`weather_alert` component, 0-80: max `alert_points` over active alerts, where alert_points = severity base x "
+        "urgency factor x certainty factor x hazard category weight x proximity factor, and an Extreme + Immediate alert is floored at 80 = HALT_DISPATCH) and recent USGS earthquakes in "
         "the area (`earthquake` component, 0-40: magnitude base x proximity factor x recency factor + tsunami/PAGER "
         "boost), plus a `compound_hazard` bonus (0-10). Returns `disruption_risk_score` (0-100), `risk_band`, "
         "`operational_action` (`code`: HALT_DISPATCH | REROUTE_AND_PREPARE | MONITOR | NORMAL, `priority`, `steps[]`, "
@@ -242,6 +345,12 @@ def health() -> dict[str, Any]:
         "disruption_risk_score, operational_action with steps, auditable components, affecting weather alerts and "
         "earthquakes, summary counts and evidence (upstream queries and window)."
     ),
+    responses={
+        200: {
+            "description": "disruption_risk_score, operational_action with steps, auditable components, weather alerts, earthquakes, summary and evidence.",
+            "content": {"application/json": {"example": FACILITY_RISK_RESPONSE_EXAMPLE}},
+        }
+    },
 )
 def facility_risk(
     lat: float | None = Query(
@@ -319,7 +428,7 @@ def facility_risk(
         "List active NWS/NOAA alerts for a **state** (`state=CA` or comma-separated `state=CA,NV`, up to 5) or for an "
         "exact **point** (`lat` + `lon`, NWS point query). Each alert is normalized (`alert_id`, `event`, "
         "`hazard_category`, `severity`, `urgency`, `certainty`, `area_desc`, `state_codes`, `expires`, `headline`, "
-        "`instruction`, `api_url`) and scored with `alert_points` (0-50, same formula as /v1/facility-risk) plus an "
+        "`instruction`, `api_url`) and scored with `alert_points` (0-80, same formula as /v1/facility-risk) plus an "
         "auditable `alert_score.components` breakdown. Filter by `severity`, `urgency`, `certainty`, `hazard_category`, "
         "`event` text and `min_points`; sort by `risk` (default) or `time`."
     ),
@@ -327,6 +436,12 @@ def facility_risk(
     response_description=(
         "Summary counts (severity/urgency/certainty/hazard category), scored alert records and evidence (upstream queries)."
     ),
+    responses={
+        200: {
+            "description": "Summary counts, scored alert records and evidence.",
+            "content": {"application/json": {"example": ALERTS_RESPONSE_EXAMPLE}},
+        }
+    },
 )
 def active_alerts(
     state: str | None = Query(
@@ -360,7 +475,7 @@ def active_alerts(
     event: str | None = Query(
         None, max_length=120, description="Case-insensitive substring filter on the NWS event name (e.g. `Flood`)."
     ),
-    min_points: int = Query(0, ge=0, le=50, description="Only return alerts with at least this many alert_points."),
+    min_points: int = Query(0, ge=0, le=80, description="Only return alerts with at least this many alert_points (0-80; Extreme+Immediate alerts score at least 80)."),
     include_expired: bool = Query(False, description="Include alerts whose `expires` time is at or before `as_of` (default false)."),
     sort: str = Query("risk", description="Sort order: `risk` (highest alert_points first, default) or `time` (most recently sent first)."),
     limit: int = Query(50, ge=1, le=200, description="Maximum alert records returned (default 50)."),
@@ -410,6 +525,12 @@ def active_alerts(
     response_description=(
         "Summary (max/mean magnitude, magnitude bands, tsunami and PAGER counts), earthquake records and evidence."
     ),
+    responses={
+        200: {
+            "description": "Summary, earthquake records and evidence.",
+            "content": {"application/json": {"example": EARTHQUAKES_RESPONSE_EXAMPLE}},
+        }
+    },
 )
 def recent_earthquakes(
     lat: float | None = Query(
