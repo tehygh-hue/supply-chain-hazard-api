@@ -677,10 +677,18 @@ def score_alert(rec: dict[str, Any], proximity_factor: float = 1.0) -> dict[str,
 
 
 def annotate_alert(rec: dict[str, Any], now: datetime, proximity_factor: float = 1.0) -> dict[str, Any]:
-    """Attach expiry status and alert_points to a normalized alert (returns a new dict)."""
+    """Attach expiry status and alert_points to a normalized alert (returns a new dict).
+
+    NWS ``expires`` is when the message should be refreshed, not when the hazard ends.
+    Use ``ends`` when present and fall back to ``expires`` only when ``ends`` is null.
+    """
     out = dict(rec)
+    ends_dt = parse_dt(out.get("ends"))
     expires_dt = parse_dt(out.get("expires"))
-    out["is_expired"] = bool(expires_dt is not None and expires_dt <= now)
+    expiry_dt = ends_dt if ends_dt is not None else expires_dt
+    out["is_expired"] = bool(expiry_dt is not None and expiry_dt <= now)
+    out["expiry_field"] = "ends" if ends_dt is not None else ("expires" if expires_dt is not None else None)
+    out["effective_end"] = iso_utc(expiry_dt) if expiry_dt is not None else None
     out["proximity_factor"] = proximity_factor
     scored = score_alert(out, proximity_factor)
     out["alert_points"] = scored["points"]

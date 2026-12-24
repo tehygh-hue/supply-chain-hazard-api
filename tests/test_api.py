@@ -401,6 +401,19 @@ def test_annotate_alert_expiry_and_points():
     assert later["is_expired"] is True
 
 
+def test_annotate_alert_uses_ends_when_present():
+    base = dict(H.normalize_alert(fixture("nws_point_sf.json")["features"][0]))
+    base["expires"] = "2026-12-22T12:00:00+00:00"  # message refresh time already passed
+    base["ends"] = "2026-12-26T00:00:00+00:00"  # hazard still in effect
+    rec = H.annotate_alert(base, NOW)
+    assert rec["is_expired"] is False
+    assert rec["expiry_field"] == "ends"
+    base["ends"] = None
+    rec2 = H.annotate_alert(base, NOW)
+    assert rec2["is_expired"] is True
+    assert rec2["expiry_field"] == "expires"
+
+
 def test_normalize_quake_real_fixture():
     raw = None
     for f in fixture("usgs_radius_sf.json")["features"]:
